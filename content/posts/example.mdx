@@ -1,0 +1,40 @@
+---
+title: "Example post: how writing works here"
+date: "2026-12-07"
+summary: "A template showing the frontmatter and every element a post can use."
+tags: ["meta"]
+draft: true
+---
+
+Every post is one `.mdx` file in `content/posts/`. The file name is the URL: this file is
+`/writing/example`. Because `draft: true` is set above, it shows up in development only.
+Delete this file, or copy it and set `draft: false`, when you write your first real post.
+
+## Frontmatter
+
+Each post needs `title`, `date` (quoted, `YYYY-MM-DD`) and `summary`. `tags` is optional. The
+summary is what people see in link previews on X and LinkedIn, so make it one good sentence.
+
+## What you can write
+
+Plain Markdown: paragraphs, **bold**, _italic_, [links](https://github.com/sharxtx), lists and
+code.
+
+- A bullet list
+- With a second item
+
+1. Numbered lists work too
+2. Like this
+
+```python
+def handoff(ticket, reason):
+    """Code blocks scroll sideways on small screens."""
+    return queue.put(ticket, reason=reason)
+```
+
+> A pull quote renders large and in serif, with the orange rule.
+
+---
+
+That's everything. Posts are built into static pages, and the RSS feed at `/writing/rss.xml` lists
+every post that isn't a draft.
