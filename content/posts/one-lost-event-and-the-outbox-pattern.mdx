@@ -122,6 +122,12 @@ It isn't free. You add a table, a background job and a little delay. Before goin
 
 But the main lesson stuck with me: the moment your code writes to two systems, you have a consistency problem, even if it looks perfectly innocent. We were lucky to find ours in UAT. That's what UAT is for.
 
+## Further reading
+
+- [Pattern: Transactional outbox](https://microservices.io/patterns/data/transactional-outbox.html) by Chris Richardson. The original write-up of the pattern.
+- [Transactional outbox pattern](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) from AWS Prescriptive Guidance. The same idea with SQS, Lambda and DynamoDB Streams.
+- [Pattern: Idempotent Consumer](https://microservices.io/patterns/communication-style/idempotent-consumer.html). For handling the "sometimes twice" part.
+
 ---
 
 _The full code, including the broken version, is [on my GitHub](https://github.com/sharxtx/Outbox-Pattern). Run `docker compose up` and break it yourself._
