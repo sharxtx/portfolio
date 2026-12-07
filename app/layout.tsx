@@ -1,62 +1,39 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Poppins, WindSong } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
-import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
 import Providers from "@/components/providers/Providers";
+import { site } from "@/lib/site";
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 import { Analytics } from "@vercel/analytics/react"
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const windSong = WindSong({
-  variable: "--font-wind-song",
-  subsets: ["latin"],
-  weight: "400"
-});
-
-const poppings = Poppins({
-  variable: "--font-poppins",
+const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+const instrument = Instrument_Serif({
+  variable: "--font-instrument",
   subsets: ["latin"],
   weight: "400",
+  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
-  title: "Portfolio",
-  description: "Software Developer | Sharath Chandra",
-  icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon.ico",
-  },
+  metadataBase: new URL(site.url),
+  title: { default: `${site.title} — Backend & agentic AI engineer`, template: `%s — ${site.title}` },
+  description: site.description,
+  openGraph: { type: "website", siteName: site.title, url: "/" },
+  twitter: { card: "summary", creator: "@sharxtx" },
+  alternates: { types: { "application/rss+xml": "/writing/rss.xml" } },
+  icons: { icon: "/favicon.ico", shortcut: "/favicon.ico" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${poppings.variable} ${windSong.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${instrument.variable} bg-background font-sans text-foreground antialiased`}
         suppressHydrationWarning
       >
-        <Providers>
-          <div className="w-full min-h-screen bg-background font-poppins text-foreground antialiased">
-            <Header />
-            {children}
-            <Footer />
-          </div>
-        </Providers>
+        <Providers>{children}</Providers>
       </body>
     </html>
   );
